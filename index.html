@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Tiêu đề từ h1 tới h6 -->
+    <h1>Đây là tiêu đề chính</h1>
+    <h2>Đây là tiêu đề phụ</h2>
+    <!-- đoạn văn -->
+    <p>
+      đây là 1 đoạn văn ví dụ: "<b>ví dụ in đậm</b>Đôi giày bóng rổ LeBron được
+      thiết kế để đáp ứng cường độ thi đấu mạnh mẽ và phong cách chơi đầy sức
+      mạnh của LeBron James. Với phần đế chắc chắn, hệ thống đệm êm và khả năng
+      hỗ trợ cổ chân tốt, đôi giày giúp người chơi tự tin hơn trong những pha
+      bứt tốc, bật nhảy và tiếp đất.<u>ví dụ gạch chân</u> Không chỉ chú trọng
+      hiệu năng trên sân, giày LeBron còn gây ấn tượng bởi thiết kế hầm hố, hiện
+      đại, thể hiện rõ cá tính và tinh thần chiến binh. Chính sự kết hợp giữa
+      công nghệ tiên tiến và phong cách mạnh mẽ đã khiến dòng giày LeBron trở
+      thành lựa chọn yêu thích của nhiều vận động viên bóng rổ."
+      <i>ví dụ in nghiêng</i>
+    </p>
+
+    <!-- thẻ tạo link liên kết. Thuộc tính title khi mà bạn Di chuột vào
+     cái đường link á nó sẽ xuất hiện một cái to tip ở phía bên trên để
+     thông báo cho người dùng biết là cái cái đường link này nó sẽ di chuyển
+     đến đâu cái giá trị của thuộc tính title này có thể là bất -->
+    <!-- Thuộc tính TARGET  giúp thẻ a xác định nơi mở tài nguyên được liên kết khi
+    giá trị của 'target' là 'blank' thì nó sẽ mở URL trên một cái 'tab mới' và lưu
+    ý quan trọng là khi dùng thuộc tính 'target= "_blank"' này chúng ta phải cung cấp
+    thêm một thuộc tính nữa là [ril="noreferer noopener"] thuộc tính ra dùng để
+    không để kẻ xấu truy cập thông qua các web ẩn trên windows-->
+    <a
+      href="https://www.facebook.com/share/1DfnnKnUSo/"
+      title="Dương Lê"
+      target="_blank"
+      rel="noreferer noopener"
+      >facebook chính</a
+    >
+    <!-- ví dụ link truy cập ảnh trong tệp giày -->
+    <a href="./vi_du_anh/anh_cv.png" download="anh_giay.jpg"
+      >tải hình đôi giày</a
+    >
+    <!-- ví dụ hình ảnh hiển thị trên web(img scr=), mô tả ảnh(alt=)  -->
+    <img
+      src="vi_du_anh/anh_cv.png"
+      alt="ảnh giày"
+      height="300px"
+      width="200px"
+    />
+    <!-- trình duyệt sẽ cần nhiều thời gian để load để giúp trình duyệt load hình
+     nhanh hơn thì chúng ta phải chuyển hình ảnh từ định dạng jpeg gpg png sang cái
+     định dạng có tên là webp ở đây mình có cái Trang (cloudinary) thì mình sẽ sử dụng
+     cái công cụ này là công cụ hoàn toàn MIỄN PHÍ để chuyển đổi chuyển đổi định dạng
+     chuyển từ jpeg, jpg, png,...sang webp (xem lại hướng dẫn r làm sau)-->
+    <!-- thẻ video -->
+    <!-- type(khai báo định dạng video)
+       (controls) hiển thị cách nút điều khiển cho video
+       (autoplay) tự động phát-->
+    <video
+      src="./vi_du_anh/Screen Recording 2025-07-19 204408.mp4"
+      type="video/mp4"
+      controls
+      autoplay
+      loop
+      height="600px"
+      width="400px"
+    ></video>
+    <!-- chèn audio(đuôi là mp3 hoặc ogg) -->
+    <!-- <audio src="" type="" > -->
+    <!-- chèn danh sách có thứ tự -->
+    <ol type="1">
+      <li>Danh sách giày lô 12/2025</li>
+      <li>Danh sách giày lô 1/2026</li>
+      <li>
+        <ol type="a">
+          <li>Đôi A-003</li>
+          <li>Đôi A-041</li>
+        </ol>
+      </li>
+    </ol>
+    <!-- chèn danh sách không có thứ tự (type có thể là circle, dis, ..., none)-->
+    <ul type="circle">
+      <li>Danh sách giày lô 12/2025</li>
+      <li>Danh sách giày lô 1/2026</li>
+    </ul>
+    <!-- danh sách mô tả -->
+    <!--thẻ này có cấu trúc gồm thẻ dl ở ngoài bên trong
+        thẻ dl là dt và dd thẻ dt là phần phần mô tả của nhóm
+        theo sau là thẻ dd thẻ dd là mô tả mục thay vì được đánh số
+        hay đánh dấu thì những mục trong danh sách này được nhóm
+        thành từng phần và mỗi phần được chia ra bởi một mô tả -->
+    <dl>
+      <dt>Danh sách giày lô 12/2025</dt>
+      <dt>Danh sách giày lô 1/2026</dt>
+      <dd>Đôi A-003</dd>
+      <dd>Đôi A-041</dd>
+    </dl>
+    <!-- CẤU TRÚC BẢNG DỮ LIỆU -->
+    <!-- sử dụng thẻ table(bao bọc toàn bộ thành phần của bảng).
+      Trong thẻ table có th(cột và nd trong cột), tr(hàng và nd trong hàng)
+      và thẻ td(mỗi ô và nd trong ô) -->
+    <!-- <caption>: tạo tiêu đề cho bảng
+        <thead>, <tbody>, <tfoot>: Những thẻ html có ý nghĩa, giúp code dễ đọc
+        scope: xác định tiêu đề, cột hay tiêu đề hàng
+        colspan: gộp nhiều cột lại với nhau
+        rowspan: gộp nhiều hàng lại với nhau -->
+  </body>
+</html>

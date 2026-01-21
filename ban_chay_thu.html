@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GI.A Store</title>
+
+    <style>
+      :root {
+        --cloud: #fff;
+        --gray: #e5e5e5;
+        --beige: #f2efe9;
+        --orange: #ff7a00;
+        --black: #111;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: Arial;
+      }
+      body {
+        margin: 0;
+        background: var(--beige);
+      }
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 20px auto;
+      }
+      .logo {
+        background: var(--cloud);
+        padding: 30px;
+        border-radius: 20px;
+        font-size: 36px;
+        font-weight: bold;
+        text-align: center;
+      }
+      .search {
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        margin: 20px 0 5px;
+        border-radius: 15px;
+        border: 2px solid var(--black);
+      }
+      #searchResult {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .search-item {
+        padding: 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #ddd;
+      }
+      .search-item:hover {
+        background: var(--gray);
+      }
+      .size-box {
+        background: #fff;
+        padding: 20px;
+        border-radius: 20px;
+        margin-top: 30px;
+      }
+      .size-title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+      }
+      .product {
+        background: var(--gray);
+        border-radius: 15px;
+        padding: 10px;
+        cursor: pointer;
+      }
+      .product img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .product p {
+        font-size: 14px;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-content {
+        background: #fff;
+        width: 80%;
+        max-width: 900px;
+        border-radius: 20px;
+        padding: 20px;
+      }
+      .modal-top {
+        display: flex;
+        gap: 20px;
+      }
+      .modal-top img {
+        width: 100%;
+        border-radius: 15px;
+      }
+      .modal-gallery {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .modal-gallery img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .close {
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+      footer {
+        background: #111;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+      }
+      footer a {
+        color: var(--orange);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="logo">GI.A Store</div>
+
+      <input
+        class="search"
+        placeholder="Tìm kiếm giày..."
+        oninput="searchProduct(this.value)"
+        autocomplete="off"
+      />
+      <div id="searchResult"></div>
+
+      <div id="shop"></div>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div style="width: 50%"><img id="modalMain" /></div>
+          <div style="width: 50%">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+          </div>
+        </div>
+        <div class="modal-gallery" id="modalGallery"></div>
+        <button class="close" onclick="closeModal()">Đóng</button>
+      </div>
+    </div>
+
+    <footer><a href="#">Thông tin liên hệ</a> | © 2026 Shop Giày</footer>
+
+    <script>
+      const sizeGroups = ["36-39", "40-41", "42-43", "44-45", "46-47", "48+"];
+
+      const products = [
+        {
+          name: "Giày Nike Sabrina 2 'Pink Foam' size 44.5",
+          sizeGroup: "44-45",
+          img: "images/sabrina2/main.jpg",
+          gallery: [
+            "images/sabrina2/1.jpg",
+            "images/sabrina2/2.jpg",
+            "images/sabrina2/3.jpg",
+            "images/sabrina2/4.jpg",
+            "images/sabrina2/5.jpg",
+          ],
+        },
+
+        {
+          name: "Giày Nike Sabrina 2 'Pink Foam' size 42",
+          sizeGroup: "42-43",
+          img: "images/sabrina2_42/main.jpg",
+          gallery: [
+            "images/sabrina2_42/1.jpg",
+            "images/sabrina2_42/2.jpg",
+            "images/sabrina2_42/3.jpg",
+            "images/sabrina2_42/4.jpg",
+            "images/sabrina2_42/5.jpg",
+          ],
+        },
+      ];
+
+      const shop = document.getElementById("shop");
+
+      sizeGroups.forEach((group) => {
+        const box = document.createElement("div");
+        box.className = "size-box";
+        box.innerHTML = `<div class="size-title">Size ${group}</div><div class="products"></div>`;
+        const grid = box.querySelector(".products");
+
+        products
+          .filter((p) => p.sizeGroup === group)
+          .forEach((p) => {
+            const div = document.createElement("div");
+            div.className = "product";
+            div.innerHTML = `<img src="${p.img}"><p>${p.name}</p>`;
+            div.onclick = () => openModal(p);
+            grid.appendChild(div);
+          });
+
+        shop.appendChild(box);
+      });
+
+      function searchProduct(value) {
+        const box = document.getElementById("searchResult");
+        box.innerHTML = "";
+        if (!value.trim()) return;
+
+        products
+          .filter((p) => p.name.toLowerCase().includes(value.toLowerCase()))
+          .forEach((p) => {
+            const div = document.createElement("div");
+            div.className = "search-item";
+            div.innerText = p.name;
+            div.onclick = () => {
+              openModal(p);
+              box.innerHTML = "";
+            };
+            box.appendChild(div);
+          });
+      }
+
+      function openModal(p) {
+        modal.style.display = "flex";
+        modalMain.src = p.img;
+        modalTitle.innerText = p.name;
+        modalDesc.innerText = p.name;
+        modalGallery.innerHTML = p.gallery
+          .map((i) => `<img src="${i}">`)
+          .join("");
+      }
+      function closeModal() {
+        modal.style.display = "none";
+      }
+    </script>
+  </body>
+</html>
